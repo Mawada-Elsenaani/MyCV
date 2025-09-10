@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mawadda Jibreel Al-Sanani — Future of Tech</title>
+  <style>
+    /* ========== التصميم العام ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      position: relative;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      padding: 80px 0;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease-out;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 20px;
+      color: #2d5bff;
+      text-shadow: 0 0 10px rgba(45, 91, 255, 0.7);
+    }
+
+    p, li {
+      margin-bottom: 10px;
+      color: #e0e0e0;
+    }
+
+    a {
+      color: #2d5bff;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== الهيدر ========== */
+    header {
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #2d5bff;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #2d5bff;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: #e0e0e0;
+      position: relative;
+    }
+
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: #ff6b6b;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+
+    /* ========== الصفحة الرئيسية ========== */
+    #home {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: -45px;
+      border: 4px solid #2d5bff;
+      box-shadow: 0 0 20px rgba(45, 91, 255, 0.5);
+      transition: transform 0.5s;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.1) rotate(360deg);
+    }
+
+    .name-animation {
+      font-size: 2.0rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(45, 91, 255, 0.8);
+      margin-bottom: 20px;
+      position: relative;
+      white-space: pre-line;
+      line-height: 1.5;
+      animation: fadeInUp 2s forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #2d5bff;
+      font-style: italic;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #2d5bff;
+      color: white;
+      padding: 15px 35px;
+      margin: 10px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+    }
+
+    .btn:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover:before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      background: #1a44e0;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(45, 91, 255, 0.3);
+    }
+
+    /* ========== باقي الأقسام ========== */
+    #about, #skills, #education, #experience, #contact {
+      background: rgba(0,0,0,0.8);
+      margin: 20px 0;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #2d5bff;
+      text-shadow: 0 0 10px rgba(45, 91, 255, 0.7);
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: #2d5bff;
+      margin: 10px auto;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-category h3 {
+      border-bottom: 2px solid #2d5bff;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      color: #2d5bff;
+    }
+
+    .contact-info {
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .contact-info div {
+      margin: 15px 0;
+      transition: transform 0.3s;
+    }
+
+    .contact-info div:hover {
+      transform: scale(1.05);
+    }
+
+    .icons {
+      font-size: 1.3rem;
+      margin-right: 10px;
+      color: #2d5bff;
+    }
+
+    /* Scroll Progress Indicator */
+    .scroll-indicator {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(45, 91, 255, 0.2);
+      z-index: 9999;
+    }
+
+    .scroll-indicator span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: #2d5bff;
+      width: 0%;
+      transition: width 0.2s;
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: #2d5bff;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    .back-to-top:hover {
+      background: #1a44e0;
+      transform: translateY(-5px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      margin-top: 40px;
+      position: relative;
+    }
+
+    .clock {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 0.9rem;
+      color: #cbd5e0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      section {
+        padding: 40px 20px;
+      }
+      .profile-img {
+        width: 150px;
+        height: 150px;
+      }
+      .name-animation {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-indicator"><span></span></div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- الهيدر -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <div class="logo">Mawadda</div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- الصفحة الرئيسية -->
+  <section id="home">
+    <div class="container">
+      <!-- الصورة الحقيقية اللي أرسلتيها -->
+      <img src="photo/img1.jpg" alt="Mawadda Jibreel Al-Sanani" class="profile-img" onerror="this.src='https://via.placeholder.com/200?text=Mawadda'">
+      <div class="name-animation">
+        Mawadda <span>Jibreel Al-Sanani</span> 
+      </div>
+      <p class="tagline">Software Engineering Student | <span class="spn"> Frontend Development</span></p>
+      <div>
+        <a href="#contact" class="btn">Hire Me</a>
+        <a href="#" class="btn" style="background: #4a5568;">Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p>Hi, I’m Mawadda — a passionate Software Engineering student at the Faculty of IT, University of Benghazi. I’m deeply committed to learning, teaching, and shaping the future of technology.</p>
+      <p>I believe that every line of code is a step toward innovation. My goal is to become a university lecturer who inspires students to think beyond limits.</p>
+      <p>When I’m not coding or studying, you’ll find me:</p>
+      <ul>
+        <li>Teaching English & Math to middle schoolers 📚</li>
+        <li>Riding or dreaming about horses 🐎</li>
+        <li>Solving Rubik’s Cubes or gaming to unwind 🎮</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>💻 Programming Languages</h3>
+          <ul>
+            <li>Java</li>
+            <li>Dart (Beginner)</li>
+            <li>HTML, CSS, JavaScript (Learning)</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3>🛠 Tools & Platforms</h3>
+          <ul>
+            <li>GitHub</li>
+            <li>Canva</li>
+            <li>Database Design (MySQL, ERD)</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <h3>🧠 Soft Skills</h3>
+          <ul>
+            <li>Teaching & Tutoring</li>
+            <li>Problem Solving</li>
+            <li>Analytical Thinking</li>
+            <li>Communication & Presentation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <h3>🎓 BSc. in Software Engineering</h3>
+      <p><em>Faculty of Information Technology, University of Benghazi</em><br><small>2023 – Present</small></p>
+      <h3>📜 High School Certificate</h3>
+      <p><em>17 February School, Benghazi</em><br><small>2023</small></p>
+      <h3>📘 Middle School Certificate</h3>
+      <p><em>Abdul Monem Riyad School</em><br><small>2019</small></p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <h3>👩‍🏫 Private Tutor — English & Math</h3>
+      <p><em>2022 – Present</em></p>
+      <ul>
+        <li>Designed simple lesson plans and quizzes.</li>
+        <li>Helped students improve grades and build confidence.</li>
+      </ul>
+      <h3>💊 Project: Pharmacy Management System</h3>
+      <p><em>Database Design Project</em></p>
+      <ul>
+        <li>Designed ERD and relational schema for a pharmacy system.</li>
+        <li>Focused on inventory, sales, and patient records.</li>
+      </ul>
+      <h3>🎲 Project: Rubik’s Cube Selling System (Concept)</h3>
+      <p><em>UI/UX Design Idea</em></p>
+      <ul>
+        <li>Designed mockups for an e-commerce platform selling cubes & tutorials.</li>
+        <li>Focused on user experience for beginners and collectors.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Me</h2>
+      <div class="contact-info">
+        <div><i class="icons fas fa-envelope"></i> <a href="mailto:mawadajibreel@gmail.com">mawadajibreel@gmail.com</a></div>
+        <div><i class="icons fas fa-phone"></i> +218 95831942</div>
+        <div><i class="icons fas fa-map-marker-alt"></i> Benghazi, Libya</div>
+        <div><i class="icons fab fa-github"></i> <a href="https://github.com/Mawada-Elsenaani">GitHub Profile</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Mawadda Jibreel Al-Sanani. All Rights Reserved.</p>
+      <div class="clock" id="clock">Loading time...</div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+   <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script>
+    // 1. Scroll Progress Indicator
+    window.addEventListener('scroll', () => {
+      const scrollPercentage = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+      document.querySelector('.scroll-indicator span').style.width = scrollPercentage + '%';
+    });
+
+    // 2. Navbar Shrink on Scroll
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // 3. Fade-in on Scroll
+    const sections = document.querySelectorAll('section');
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+    // 4. Back to Top Button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // 5. Live Clock in Footer
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      let seconds = now.getSeconds();
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      minutes = minutes < 10 ? '0'+minutes : minutes;
+      seconds = seconds < 10 ? '0'+seconds : seconds;
+      const timeString = `${hours}:${minutes}:${seconds} ${ampm}`;
+      document.getElementById('clock').textContent = timeString;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 6. Copy Email on Click
+    document.querySelectorAll('.contact-info a[href^="mailto:"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        navigator.clipboard.writeText(this.href.split(':')[1]).then(() => {
+          alert('Email copied to clipboard! 📋');
+        });
+      });
+    });
+
+
+    ScrollReveal({ 
+        distance: '80px',
+        duration: 2000,
+        delay: 200
+     });
+     ScrollReveal().reveal('.header,.home', { origin: 'top' });
+     const typed = new Typed('.spn', {
+        strings: ['Frontend Development ', 'UI/UX Design', 'Web Development'],
+        typeSpeed: 100,
+        backSpeed: 50,
+        loop: true
+      });
+  </script>
+
+</body>
+</html>
